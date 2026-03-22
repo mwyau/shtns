@@ -39,7 +39,10 @@ AC_ARG_ENABLE([ishioka],
 AC_ARG_ENABLE([kernel-compiler],
 	AS_HELP_STRING([--enable-kernel-compiler=gcc], [Use a different compiler for CPU kernels (default=gcc)]), [], [enable_kernel_compiler=gcc])
 AC_ARG_ENABLE([march],
-	AS_HELP_STRING([--enable-march=native], [select target cpu architecture with a -march=XXX compiler option (for gcc, icc and clang) (default: XXX=native for best performance)]), [], [enable_march=native])
+	AS_HELP_STRING([--enable-march=native], [select target cpu architecture with a -march=XXX compiler option (for gcc, icc and clang) (default: XXX=native for best performance)]), [], [
+		enable_march=native
+		AS_IF([uname -m | grep -E "^(aarch64|arm64)" >/dev/null], [enable_march=armv8-a])
+	])
 
 
 dnl Sanitize $prefix. Autoconf does this by itself, but so late in the

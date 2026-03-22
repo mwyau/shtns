@@ -3,7 +3,13 @@
 # and https://stackoverflow.com/questions/42585210/extending-setuptools-extension-to-use-cmake-in-setup-py
 
 from setuptools import setup, Extension
-from setuptools.command.build_ext import build_ext, new_compiler, customize_compiler
+from setuptools.command.build_ext import build_ext
+try:
+    from setuptools._distutils.ccompiler import new_compiler
+    from setuptools._distutils.sysconfig import customize_compiler
+except ImportError:
+    from distutils.ccompiler import new_compiler
+    from distutils.sysconfig import customize_compiler
 from numpy import get_include
 import os,sys
 
